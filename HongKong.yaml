@@ -3,6 +3,7 @@ mixed-port: 7897
 allow-lan: false
 mode: rule
 log-level: info
+ipv6: false
 
 profile:
   store-selected: true
