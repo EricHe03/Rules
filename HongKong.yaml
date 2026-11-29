@@ -54,14 +54,14 @@ rules:
   - "DOMAIN,apple-relay.apple.com,PROXY"
   - "DOMAIN,gspe1-ssl.ls.apple.com,PROXY"
 
-  # ChatGPT
+# ChatGPT
   - "DOMAIN-SUFFIX,chatgpt.com,PROXY"
   - "DOMAIN-SUFFIX,openai.com,PROXY"
   - "DOMAIN-SUFFIX,oaistatic.com,PROXY"
   - "DOMAIN-SUFFIX,oaiusercontent.com,PROXY"
   - "DOMAIN-SUFFIX,oaistatsig.com,PROXY"
   - "DOMAIN-SUFFIX,chatgpt.livekit.cloud,PROXY"
-  - "DOMAIN,chat.com,PROXY"
+  - "DOMAIN-SUFFIX,chat.com,PROXY"
   - "DOMAIN,cdn.openaimerge.com,PROXY"
   - "DOMAIN,openaiapi-site.azureedge.net,PROXY"
   - "DOMAIN,openaicom.imgix.net,PROXY"
@@ -70,18 +70,21 @@ rules:
   - "DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,PROXY"
   - "DOMAIN,production-openaicom-storage.azureedge.net,PROXY"
   - "DOMAIN,openai.com.cdn.cloudflare.net,PROXY"
+  - "IP-CIDR,48.101.196.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.197.0/24,PROXY,no-resolve"
   - "IP-CIDR,199.47.142.0/23,PROXY,no-resolve"
   - "IP-CIDR,24.199.123.28/32,PROXY,no-resolve"
   - "IP-CIDR,64.23.132.171/32,PROXY,no-resolve"
   - "IP-CIDR6,2604:f20::/32,PROXY,no-resolve"
-  - "RULE-SET,chatgpt-voice,PROXY"
   - "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,chatgpt-voice)),REJECT"
+  - "RULE-SET,chatgpt-voice,PROXY"
 
   # Claude
   - "DOMAIN-SUFFIX,anthropic.com,PROXY"
   - "DOMAIN-SUFFIX,claude.ai,PROXY"
   - "DOMAIN-SUFFIX,claude.app,PROXY"
   - "DOMAIN-SUFFIX,claude.com,PROXY"
+  - "DOMAIN-SUFFIX,claude.dev,PROXY"
   - "DOMAIN-SUFFIX,claude.new,PROXY"
   - "DOMAIN-SUFFIX,claude.site,PROXY"
   - "DOMAIN-SUFFIX,claudeusercontent.com,PROXY"
@@ -98,6 +101,7 @@ rules:
   - "IP-CIDR6,2607:6bc0::/32,PROXY,no-resolve"
 
   # Gemini API
+  - "DOMAIN-SUFFIX,ai.google.dev,PROXY"
   - "DOMAIN,generativelanguage.googleapis.com,PROXY"
 
   # Google AI Studio
