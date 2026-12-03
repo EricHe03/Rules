@@ -23,3 +23,11 @@
 ## Shadowrocket
 
 將上表的 `HongKong.conf` URL 加入配置，選用該配置及代理節點，然後將全局路由設為「配置」。
+
+## Google Antigravity（香港）
+
+根據 [2026-12-03 香港媒體報道](https://www.newmobilelife.com/2026/12/03/hong-kong-access-google-antigravity-without-vpn/)，香港用戶可能已可直接使用 Antigravity。因此，Shadowrocket 及 Mihomo 配置只把 **Antigravity 專用網域**改為 `DIRECT`。
+
+`aicode.googleapis.com`、`cloudaicompanion.googleapis.com`、`cloudcode-pa.googleapis.com` 和 `daily-cloudcode-pa.googleapis.com` 是可能與 Gemini Code Assist 共用的 API，暫時保留 `PROXY`。**這不是 Antigravity 完全直連**：登入或模型請求仍可能經代理，亦未針對 Claude 模型作個別分流。
+
+截至 2026-12-03，[Google 官方支援地區名單](https://antigravity.google/docs/faq)仍未列出香港。以上修改是有限度的路由調整，不代表 Google 已官方確認香港帳戶可用；實際可用性須以香港直連網絡的登入、模型請求及連線紀錄驗證。
