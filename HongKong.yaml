@@ -3,14 +3,12 @@ mixed-port: 7897
 allow-lan: false
 mode: rule
 log-level: info
-ipv6: false
 
 profile:
   store-selected: true
 
 dns:
   enable: true
-  ipv6 : false
   enhanced-mode: fake-ip
   default-nameserver:
     - 1.1.1.1
