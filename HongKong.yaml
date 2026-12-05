@@ -1,7 +1,6 @@
 # Fill in proxy-providers.subscription.url before importing.
 mixed-port: 7897
 allow-lan: false
-mode: rule
 log-level: info
 
 profile:
@@ -54,7 +53,7 @@ rules:
   - "DOMAIN,apple-relay.apple.com,PROXY"
   - "DOMAIN,gspe1-ssl.ls.apple.com,PROXY"
 
-# ChatGPT
+  # ChatGPT
   - "DOMAIN-SUFFIX,chatgpt.com,PROXY"
   - "DOMAIN-SUFFIX,openai.com,PROXY"
   - "DOMAIN-SUFFIX,oaistatic.com,PROXY"
@@ -72,12 +71,18 @@ rules:
   - "DOMAIN,openai.com.cdn.cloudflare.net,PROXY"
   - "IP-CIDR,48.101.196.0/24,PROXY,no-resolve"
   - "IP-CIDR,48.101.197.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.198.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.199.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.200.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.201.0/24,PROXY,no-resolve"
   - "IP-CIDR,199.47.142.0/23,PROXY,no-resolve"
   - "IP-CIDR,24.199.123.28/32,PROXY,no-resolve"
   - "IP-CIDR,64.23.132.171/32,PROXY,no-resolve"
   - "IP-CIDR6,2604:f20::/32,PROXY,no-resolve"
+  # If the selected node cannot carry UDP, let Voice fall back to TCP 443.
+  - "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,chatgpt-voice)),PROXY"
   - "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,chatgpt-voice)),REJECT"
-  - "RULE-SET,chatgpt-voice,PROXY"
+  - "AND,((NETWORK,TCP),(DST-PORT,443),(RULE-SET,chatgpt-voice)),PROXY"
 
   # Claude
   - "DOMAIN-SUFFIX,anthropic.com,PROXY"
@@ -97,8 +102,9 @@ rules:
   - "DOMAIN,anthropic.auth0.com,PROXY"
   - "DOMAIN,anthropic.com.cdn.cloudflare.net,PROXY"
   - "DOMAIN,servd-anthropic-website.b-cdn.net,PROXY"
-  - "IP-CIDR,160.79.104.0/21,PROXY,no-resolve"
-  - "IP-CIDR6,2607:6bc0::/32,PROXY,no-resolve"
+  - "IP-CIDR,160.79.104.0/23,PROXY,no-resolve"
+  - "IP-CIDR,153.61.224.0/22,PROXY,no-resolve"
+  - "IP-CIDR6,2607:6bc0::/48,PROXY,no-resolve"
 
   # Gemini API
   - "DOMAIN-SUFFIX,ai.google.dev,PROXY"
@@ -126,6 +132,10 @@ rules:
   - "DOMAIN,notebooklm-pa.googleapis.com,PROXY"
   - "DOMAIN,notebooklm.googleapis.com,PROXY"
   - "DOMAIN,labstailwind.pa.googleapis.com,PROXY"
+
+  # Windows ChatGPT and its bundled Codex helper
+  - "PROCESS-NAME,ChatGPT.exe,PROXY"
+  - 'PROCESS-PATH-REGEX,(?i)(?:^|[\\/])OpenAI\.Codex_[^\\/]+[\\/]app[\\/]resources[\\/]codex\.exe$,PROXY'
 
   # Final
   - "MATCH,DIRECT"

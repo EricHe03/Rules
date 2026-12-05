@@ -16,9 +16,15 @@
    | Clash Verge Rev | 將 YAML 拖到訂閱頁，或使用匯入本機配置功能。切換至該配置後啟用系統代理或 TUN |
    | iOS 版 Clash | 在 Profiles 從檔案匯入 YAML，選取該配置，然後連接 VPN |
 
-3. 使用 `Rule` 模式，在 `PROXY` 組選擇一個可用節點。
+3. 在客戶端選擇「規則」模式，並在 `PROXY` 組選擇一個可用節點。
 
 代理節點由配置中的訂閱定期更新。要更新分流規則，下載最新的 `HongKong.yaml`，填回自己的訂閱網址再匯入。
+
+### Windows 與 Clash Verge Rev
+
+先前的網域規則會優先匹配。Windows 版 ChatGPT 及其內附的 Codex 程序若尚未命中其他規則，就會走 `PROXY`。在 Clash Verge Rev 可啟用 TUN，接管 Windows App 的連線。
+
+Clash Verge Rev 的代理模式由「代理」頁控制。若出現 `mode` 已被捨棄的提示，從全局或訂閱的擴展覆寫配置及腳本中移除對 `mode` 的設定。若曾將整份 `HongKong.yaml` 貼到全局擴展，更新時也要同步該副本的 `rules`。擴展中的規則清單會覆蓋訂閱內的清單。 [Clash Verge Rev 擴展配置說明](https://www.clashverge.dev/guide/extend.html)
 
 ## Shadowrocket
 
@@ -26,8 +32,6 @@
 
 ## Google Antigravity（香港）
 
-根據 [2026-12-03 香港媒體報道](https://www.newmobilelife.com/2026/12/03/hong-kong-access-google-antigravity-without-vpn/)，香港用戶可能已可直接使用 Antigravity。因此，Shadowrocket 及 Mihomo 配置只把 **Antigravity 專用網域**改為 `DIRECT`。
+截至 2026-12-05，Google 官方已將香港列為 Antigravity 支援地區。兩份配置中的 Antigravity 專用網域會按預設規則直連。 [Google 官方支援地區](https://antigravity.google/docs/faq/#what-is-google-antigravitys-geographical-availability)
 
-`aicode.googleapis.com`、`cloudaicompanion.googleapis.com`、`cloudcode-pa.googleapis.com` 和 `daily-cloudcode-pa.googleapis.com` 是可能與 Gemini Code Assist 共用的 API，暫時保留 `PROXY`。**這不是 Antigravity 完全直連**：登入或模型請求仍可能經代理，亦未針對 Claude 模型作個別分流。
-
-截至 2026-12-03，[Google 官方支援地區名單](https://antigravity.google/docs/faq)仍未列出香港。以上修改是有限度的路由調整，不代表 Google 已官方確認香港帳戶可用；實際可用性須以香港直連網絡的登入、模型請求及連線紀錄驗證。
+`aicode.googleapis.com`、`cloudaicompanion.googleapis.com`、`cloudcode-pa.googleapis.com` 和 `daily-cloudcode-pa.googleapis.com` 仍走 `PROXY`。Antigravity 使用這些共用 API 時，相應的請求也會經代理。
