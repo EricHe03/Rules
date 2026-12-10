@@ -21,22 +21,10 @@ dns:
     - "+.lan"
     - "+.home.arpa"
 
-proxy-providers:
-  subscription:
-    type: http
-    url: "https://subscription.example.invalid/clash.yaml"
-    path: ./providers/hongkong-subscription.yaml
-    interval: 86400
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 600
-
 proxy-groups:
   - name: PROXY
     type: select
-    use:
-      - subscription
+    include-all: true
     empty-fallback: REJECT
 
 rule-providers:
