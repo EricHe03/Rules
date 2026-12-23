@@ -7,18 +7,32 @@
 
 ## Clash 配置
 
-1. 下載 `HongKong.yaml`，在本機把 `proxy-providers.subscription.url` 換成自己的 Clash／Mihomo 節點訂閱網址。訂閱須提供包含 `proxies:` 的 YAML。請妥善保管填有私人訂閱網址的檔案。
-2. 按客戶端匯入改好的 YAML。
+本配置採用 Mihomo 規則，不含節點或訂閱網址。`PROXY` 會自動收集同一份配置內的節點及代理集合。若沒有可用節點，命中 `PROXY` 的連線會被拒絕。
 
-   | 客戶端 | 匯入和啟用 |
-   | --- | --- |
-   | Clash Meta for Android | 在配置頁新增本機檔案，然後選取該配置並啟動 VPN |
-   | Clash Verge Rev | 將 YAML 拖到訂閱頁，或使用匯入本機配置功能。切換至該配置後啟用系統代理或 TUN |
-   | iOS 版 Clash | 在 Profiles 從檔案匯入 YAML，選取該配置，然後連接 VPN |
+### 加入節點
 
-3. 在客戶端選擇「規則」模式，並在 `PROXY` 組選擇一個可用節點。
+已有 Mihomo 訂閱配置時，保留原有的 `proxies` 或 `proxy-providers`，合併本配置的 `proxy-groups`、`rule-providers` 及 `rules`。相同名稱的群組或規則集只保留一份，並將 `MATCH,DIRECT` 放在所有規則末尾。
 
-代理節點由配置中的訂閱定期更新。要更新分流規則，下載最新的 `HongKong.yaml`，填回自己的訂閱網址再匯入。
+使用獨立檔案時，可在 `HongKong.yaml` 頂層加入以下區段，將範例網址換成提供 `proxies:` 清單的 Mihomo 訂閱網址。含私人訂閱網址的配置應保留在本機。
+
+```yaml
+proxy-providers:
+  subscription:
+    type: http
+    url: "https://example.com/subscription.yaml"
+    path: ./providers/subscription.yaml
+    interval: 86400
+```
+
+### 匯入配置
+
+| 客戶端 | 匯入和啟用 |
+| --- | --- |
+| Clash Meta for Android | 在配置頁新增本機檔案，然後選取該配置並啟動 VPN |
+| Clash Verge Rev | 將 YAML 拖到訂閱頁，或使用匯入本機配置功能。切換至該配置後啟用系統代理或 TUN |
+| iOS 版 Clash | 在 Profiles 從檔案匯入 YAML，選取該配置，然後連接 VPN |
+
+啟用「規則」模式，在 `PROXY` 組選擇可用節點。範例中的節點訂閱和 ChatGPT 語音 IP 清單每 24 小時更新一次。主配置內的分流規則需另行更新，更新時保留本機節點或訂閱設定。
 
 ### Windows 與 Clash Verge Rev
 
@@ -32,6 +46,6 @@ Clash Verge Rev 的代理模式由「代理」頁控制。若出現 `mode` 已�
 
 ## Google Antigravity（香港）
 
-截至 2026-12-05，Google 官方已將香港列為 Antigravity 支援地區。兩份配置中的 Antigravity 專用網域會按預設規則直連。 [Google 官方支援地區](https://antigravity.google/docs/faq/#what-is-google-antigravitys-geographical-availability)
+截至 2026-12-23，Google 官方已將香港列為 Antigravity 支援地區。兩份配置中的 Antigravity 專用網域會按預設規則直連。 [Google 官方支援地區](https://antigravity.google/docs/faq/#what-is-google-antigravitys-geographical-availability)
 
 `aicode.googleapis.com`、`cloudaicompanion.googleapis.com`、`cloudcode-pa.googleapis.com` 和 `daily-cloudcode-pa.googleapis.com` 仍走 `PROXY`。Antigravity 使用這些共用 API 時，相應的請求也會經代理。

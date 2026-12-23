@@ -1,4 +1,4 @@
-# Fill in proxy-providers.subscription.url before importing.
+# Supply proxies or proxy-providers locally. See README.md.
 mixed-port: 7897
 allow-lan: false
 log-level: info
@@ -63,6 +63,10 @@ rules:
   - "IP-CIDR,48.101.199.0/24,PROXY,no-resolve"
   - "IP-CIDR,48.101.200.0/24,PROXY,no-resolve"
   - "IP-CIDR,48.101.201.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.202.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.203.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.204.0/24,PROXY,no-resolve"
+  - "IP-CIDR,48.101.205.0/24,PROXY,no-resolve"
   - "IP-CIDR,199.47.142.0/23,PROXY,no-resolve"
   - "IP-CIDR,24.199.123.28/32,PROXY,no-resolve"
   - "IP-CIDR,64.23.132.171/32,PROXY,no-resolve"
